@@ -1,0 +1,17 @@
+{
+  "title": "Messenger cold-start test",
+  "description": "A brand-new link for checking how fast Facebook and Messenger show a preview the very first time a post is shared.",
+  "date": "2026-11-30",
+  "tags": ["messenger", "facebook", "testing"],
+  "accent": "#0084FF",
+  "blocks": [
+    { "type": "p", "text": "This post exists only to test **first-share speed**. Facebook and Messenger have never seen this link before it was published." },
+    { "type": "h2", "text": "What to check" },
+    { "type": "list", "items": [
+      "Paste the link into a Messenger chat and time how long the preview takes to appear",
+      "The preview should show the title, the description and a small square image",
+      "Send it, then check that the image is still there in the sent message"
+    ] },
+    { "type": "callout", "tone": "info", "title": "Why it should be fast", "text": "When this post is published, syndica-link loads it the way Facebook does, prepares its image and asks Facebook to cache it, all before anyone shares it." }
+  ]
+}
