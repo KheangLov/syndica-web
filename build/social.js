@@ -62,7 +62,9 @@ export default function social() {
       m('property', 'og:image:alt', imageAlt),
       post && m('property', 'article:published_time', post.date),
       post && m('property', 'article:modified_time', post.updated || post.date),
-      post && m('property', 'article:author', post.author || site.author?.name),
+      // article:author must be a profile URL for Facebook (a name breaks its scrape); the name goes in <meta name="author">.
+      post && m('property', 'article:author', site.author?.url),
+      post && m('name', 'author', post.author || site.author?.name),
       ...(post?.tags || []).map((t) => m('property', 'article:tag', t)),
       m('name', 'twitter:card', 'summary_large_image'),
       m('name', 'twitter:site', site.twitter),
